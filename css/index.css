@@ -1,0 +1,121 @@
+/* Reset & base */
+* { box-sizing: border-box; margin:0; padding:0; font-family: Arial, sans-serif; }
+body { background: #f4f4f4; }
+
+/* Slider container */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 60vh; /* responsive height relative to viewport */
+    overflow: hidden;
+}
+
+/* Each slide */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+/* Active slide */
+.slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Slide image */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Dark overlay on images */
+.slide::before {
+    content: "";
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.4); /* dark overlay */
+    z-index:1;
+}
+
+/* Text overlay */
+.text-overlay {
+    position: absolute;
+    bottom: 5%;
+    left: 5%;
+    z-index:2;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
+    padding: 15px 20px;
+    border-radius: 10px;
+    animation: fadeInUp 1s ease-in-out;
+    max-width: 60%;
+}
+
+.text-overlay h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+.text-overlay p { font-size: 1rem; line-height: 1.4; }
+
+/* Animation */
+@keyframes fadeInUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+/* Tablet */
+@media (max-width: 1024px){
+    .text-overlay h2 { font-size:1.8rem; }
+    .text-overlay p { font-size:0.95rem; }
+}
+
+/* Mobile */
+@media (max-width: 768px){
+    .slider { height: 50vh; }
+    .text-overlay { bottom:4%; left:4%; max-width: 80%; padding: 10px 15px; }
+    .text-overlay h2 { font-size:1.5rem; }
+    .text-overlay p { font-size:0.85rem; }
+}
+
+/* Small Mobile */
+@media (max-width: 480px){
+    .slider { height: 40vh; }
+    .text-overlay { bottom:3%; left:3%; max-width: 90%; padding:8px 12px; }
+    .text-overlay h2 { font-size:1.2rem; }
+    .text-overlay p { font-size:0.75rem; }
+}
+
+
+
+
+.news-ticker-container {
+    width:100%; 
+    background:#007bff; 
+    color:#fff; 
+    overflow:hidden; 
+    white-space:nowrap; 
+    box-sizing:border-box; 
+    padding:10px 0;
+}
+.news-ticker {
+    display:inline-block;
+    padding-left:100%;
+    animation: scrollNews 20s linear infinite;
+}
+.news-ticker span {
+    margin-right:50px; 
+    font-weight:bold;
+}
+@keyframes scrollNews {
+    0% {transform: translateX(0);}
+    100% {transform: translateX(-100%);}
+}
+@media(max-width:600px){
+    .news-ticker span {margin-right:30px; font-size:14px;}
+}
+
